@@ -11,6 +11,12 @@ export function dishCardHTML(card, { selected = false, key = "", index = -1 } = 
   return `<div class="card ${selected ? "sel" : ""}" data-index="${index}" style="--c:${f.color};--d:${f.dark}" role="button" aria-label="${card.name}, value ${card.value}">
     <div class="head"><span class="fl">${f.name}</span><span class="shape">${f.shape}</span></div>
     <div class="mark" style="color:${f.color}">${f.shape}</div>
+    <svg class="plate-art" viewBox="0 0 120 44" aria-hidden="true">
+      <path d="M38 16 q4 -9 0 -15 M60 16 q4 -9 0 -15 M82 16 q4 -9 0 -15" stroke="${f.color}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".65"/>
+      <ellipse cx="60" cy="26" rx="52" ry="13" fill="${f.color}"/>
+      <ellipse cx="60" cy="23" rx="42" ry="10" fill="#fff3d6"/>
+      <circle cx="42" cy="22" r="6" fill="${f.dark}"/><circle cx="60" cy="20" r="7" fill="${f.color}"/><circle cx="78" cy="22" r="6" fill="${f.dark}"/>
+    </svg>
     <div class="value">${card.value}</div>
     <div class="dish">${card.name}</div>
     <div class="note">${note}</div>
@@ -19,6 +25,15 @@ export function dishCardHTML(card, { selected = false, key = "", index = -1 } = 
 
 export function portraitSVG(person, size = 74) {
   const awning = person.awning || "#e63946";
+  // Each rival reads differently at thumbnail size: bun, cap, long hair,
+  // moustache, or grandma glasses — not five copies of one face.
+  const extras = {
+    bun: `<circle cx="50" cy="36" r="9" fill="${person.hair}"/><circle cx="50" cy="36" r="3.5" fill="#ffd166"/>`,
+    cap: `<path d="M27 50 a23 15 0 0 1 46 0 Z" fill="${awning}"/><rect x="22" y="48" width="56" height="6" rx="3" fill="${person.hair}"/>`,
+    long: `<path d="M25 48 q-4 30 6 42 l8 0 q-6 -22 -4 -42 Z M75 48 q4 30 -6 42 l-8 0 q6 -22 4 -42 Z" fill="${person.hair}"/>`,
+    moustache: `<path d="M36 71 q7 -6 14 0 q7 -6 14 0 q-3 8 -14 6 q-11 2 -14 -6 Z" fill="${person.hair}"/>`,
+    glasses: `<circle cx="50" cy="36" r="9" fill="${person.hair}"/><circle cx="41" cy="62" r="8" fill="none" stroke="#33241a" stroke-width="3"/><circle cx="59" cy="62" r="8" fill="none" stroke="#33241a" stroke-width="3"/><path d="M49 62 h2" stroke="#33241a" stroke-width="3"/>`,
+  }[person.look] || "";
   return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">
     <rect x="2" y="2" width="96" height="96" rx="16" fill="#0b3d47"/>
     <path d="M6 30 L50 8 L94 30 L94 40 L6 40 Z" fill="${awning}"/>
@@ -28,6 +43,7 @@ export function portraitSVG(person, size = 74) {
     <circle cx="41" cy="62" r="3.4" fill="#26221f"/><circle cx="59" cy="62" r="3.4" fill="#26221f"/>
     <path d="M41 74 q9 7 18 0" stroke="#26221f" stroke-width="3.4" fill="none" stroke-linecap="round"/>
     <circle cx="33" cy="70" r="4.5" fill="#ff9e9e" opacity=".7"/><circle cx="67" cy="70" r="4.5" fill="#ff9e9e" opacity=".7"/>
+    ${extras}
   </svg>`;
 }
 

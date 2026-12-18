@@ -88,9 +88,12 @@ function serve() {
   render();
 }
 function fold() {
-  S.you -= 1; S.banner = `You fold the tray — ${rival().name} takes 1 customer.`;
-  S.discard.push(...selectedCards());
-  S.hand = S.hand.filter((_, i) => !S.selected.has(i));
+  // Folding is cheap in customers but expensive in cards: the whole hand
+  // is served to the discard and redrawn, so it can never be a free reroll
+  // of the rival's intent with the same dishes.
+  S.you -= 1; S.banner = `You fold — ${rival().name} takes 1, fresh hand drawn.`;
+  S.discard.push(...S.hand);
+  S.hand = [];
   S.selected.clear(); S.round++;
   if (S.you <= 0) { S.screen = "defeat"; return render(); }
   drawToHand();
@@ -151,7 +154,7 @@ function tableHTML() {
       <div class="life" style="background:#2a9d8f"><b>${Math.max(0, S.you)}</b><span>CUSTOMERS</span></div></div>
     <div class="hand">${S.hand.map((c, i) => dishCardHTML(c, { selected: S.selected.has(i), key: String(i + 1), index: i })).join("")}</div>
     <div class="actions"><button class="serve" id="serve">SERVE! ⏎</button>
-      <button class="fold" id="fold">FOLD TRAY (−1 customer)</button></div>
+      <button class="fold" id="fold">FOLD (−1 · new hand)</button></div>
     ${S.lastResult ? `<div class="floater ${S.lastResult.cls}" style="left:${S.lastResult.x}px;top:${S.lastResult.y}px">${S.lastResult.text}</div>` : ""}
   </div>`;
 }
@@ -233,11 +236,12 @@ function shotState(name) {
   S.you = 24; S.rivalLife = 14; S.round = 6; S.wins = 2;
   S.intent = { leadFlavour: "smoke", power: 24, stake: 4 };
   S.selected = new Set([0, 1, 2]);
-  S.banner = "PAIR +4 · COUNTER ● cuts ■";
+  S.banner = "PAIR +4 · COUNTER!";
   if (name === "victory") {
     S.nightIdx = 6; S.wins = 7; S.drafted = DRAFT_POOL.slice(0, 6); S.screen = "victory";
   } else if (name === "defeat") {
-    S.you = 0; S.rivalLife = 11; S.wins = 2; S.screen = "defeat";
+    // Two stalls beaten means two dishes were drafted on the way here.
+    S.you = 0; S.rivalLife = 11; S.wins = 2; S.drafted = DRAFT_POOL.slice(0, 2); S.screen = "defeat";
   } else S.screen = "table";
   render();
 }

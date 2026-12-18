@@ -6,14 +6,14 @@ html, body { height: 100%; overflow: hidden; background: #07272e; font-family: "
 #stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: center; }
 .screen { position: relative; width: 1280px; height: 720px; overflow: hidden; color: #fff7e6;
   background:
-    radial-gradient(circle 26px at 8% 30%, rgba(255,209,102,.20) 98%, transparent),
-    radial-gradient(circle 18px at 15% 52%, rgba(126,241,168,.14) 98%, transparent),
-    radial-gradient(circle 30px at 90% 34%, rgba(255,166,120,.18) 98%, transparent),
-    radial-gradient(circle 16px at 84% 56%, rgba(142,202,230,.15) 98%, transparent),
-    radial-gradient(circle 12px at 30% 18%, rgba(255,209,102,.16) 98%, transparent),
-    radial-gradient(circle 14px at 68% 14%, rgba(255,143,163,.14) 98%, transparent),
-    radial-gradient(circle 10px at 46% 26%, rgba(255,220,160,.13) 98%, transparent),
-    radial-gradient(circle 9px at 58% 38%, rgba(126,241,168,.11) 98%, transparent),
+    radial-gradient(circle 44px at 8% 30%, rgba(255,214,130,.30), rgba(255,190,100,.10) 55%, transparent 72%),
+    radial-gradient(circle 34px at 15% 52%, rgba(255,205,140,.22), rgba(255,180,110,.07) 55%, transparent 72%),
+    radial-gradient(circle 48px at 90% 34%, rgba(255,196,130,.28), rgba(255,170,105,.09) 55%, transparent 72%),
+    radial-gradient(circle 30px at 84% 56%, rgba(255,220,160,.20), rgba(255,195,120,.06) 55%, transparent 72%),
+    radial-gradient(circle 26px at 30% 18%, rgba(255,214,130,.24), rgba(255,190,100,.07) 55%, transparent 72%),
+    radial-gradient(circle 28px at 68% 14%, rgba(255,205,150,.22), rgba(255,180,120,.07) 55%, transparent 72%),
+    radial-gradient(circle 22px at 46% 26%, rgba(255,224,170,.20), rgba(255,200,130,.06) 55%, transparent 72%),
+    radial-gradient(circle 20px at 58% 38%, rgba(255,214,150,.18), rgba(255,190,115,.05) 55%, transparent 72%),
     radial-gradient(520px 300px at 18% 8%, rgba(255,190,90,.24), transparent 65%),
     radial-gradient(560px 320px at 84% 6%, rgba(255,150,90,.20), transparent 65%),
     radial-gradient(900px 420px at 50% 62%, rgba(255,205,120,.16), transparent 70%),

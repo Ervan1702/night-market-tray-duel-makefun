@@ -12,10 +12,21 @@ export function dishCardHTML(card, { selected = false, key = "", index = -1 } = 
     <div class="head"><span class="fl">${f.name}</span><span class="shape">${f.shape}</span></div>
     <div class="mark" style="color:${f.color}">${f.shape}</div>
     <svg class="plate-art" viewBox="0 0 120 44" aria-hidden="true">
-      <path d="M38 16 q4 -9 0 -15 M60 16 q4 -9 0 -15 M82 16 q4 -9 0 -15" stroke="${f.color}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".65"/>
-      <ellipse cx="60" cy="26" rx="52" ry="13" fill="${f.color}"/>
-      <ellipse cx="60" cy="23" rx="42" ry="10" fill="#fff3d6"/>
-      <circle cx="42" cy="22" r="6" fill="${f.dark}"/><circle cx="60" cy="20" r="7" fill="${f.color}"/><circle cx="78" cy="22" r="6" fill="${f.dark}"/>
+      <path d="M34 17 q6 -6 1 -11 q-4 -4 1 -6 M60 17 q6 -6 1 -11 q-4 -4 1 -6 M86 17 q6 -6 1 -11 q-4 -4 1 -6" stroke="${f.color}" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".7"/>
+      <ellipse cx="60" cy="37" rx="46" ry="5" fill="#7a4a22" opacity=".28"/>
+      <ellipse cx="60" cy="27" rx="53" ry="13.5" fill="${f.dark}"/>
+      <ellipse cx="60" cy="25" rx="52" ry="13" fill="${f.color}"/>
+      <ellipse cx="60" cy="23.5" rx="43" ry="10.5" fill="#fff8e8"/>
+      <ellipse cx="60" cy="23" rx="36" ry="8.6" fill="#f3dfba"/>
+      <path d="M28 24 q10 -8 20 -3 q9 4 18 -2 q10 -6 26 2 q-8 6 -20 5 q-22 3 -44 -2 Z" fill="${f.color}" opacity=".82"/>
+      <circle cx="40" cy="21" r="6.4" fill="${f.dark}"/><circle cx="55" cy="18.6" r="7.4" fill="${f.color}"/>
+      <circle cx="71" cy="19.4" r="6.6" fill="${f.dark}"/><circle cx="84" cy="22" r="5.2" fill="${f.color}"/>
+      <circle cx="37.8" cy="18.8" r="1.9" fill="#fff3d6" opacity=".85"/><circle cx="52.6" cy="16.2" r="2.1" fill="#fff3d6" opacity=".9"/>
+      <circle cx="68.8" cy="17.2" r="1.8" fill="#fff3d6" opacity=".85"/>
+      <path d="M33 25 q7 -4 13 0 q7 4 14 0 q7 -4 14 0 q6 3 12 0" stroke="#fff8e8" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#2a9d5f"><circle cx="46" cy="23.6" r="1.7"/><circle cx="63" cy="24.4" r="1.7"/><circle cx="78" cy="20.6" r="1.6"/><circle cx="52" cy="20.8" r="1.4"/></g>
+      <g fill="none" stroke="#e63946" stroke-width="1.8"><circle cx="59" cy="22.6" r="2.5"/><circle cx="74" cy="24" r="2.2"/></g>
+      <path d="M14 29 a52 13 0 0 0 30 8" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".55"/>
     </svg>
     <div class="value">${card.value}</div>
     <div class="dish">${card.name}</div>
